@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #ffe6ea;
+  margin-top: 100px;
+}
+
+button {
+  font-size: 22px;
+  padding: 12px 25px;
+  margin: 20px;
+  cursor: pointer;
+}
+
+#noBtn {
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text">Mr. Tiwana..Will you be my Valentine? 💖</h1>
+
+<button onclick="yesClick()">Yes 😍</button>
+<button id="noBtn" onmouseover="noHover()">No 🙃</button>
+
+<audio id="sound">
+  <source src="https://www.myinstants.com/media/sounds/dramatic-chipmunk.mp3">
+</audio>
+
+<script>
+let stage = 0;
+let scale = 1;
+
+function noHover() {
+  const no = document.getElementById("noBtn");
+  scale -= 0.1;
+  no.style.transform = "scale(" + scale + ")";
+  no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  no.style.top = Math.random() * (window.innerHeight - 100) + "px";
+}
+
+function yesClick() {
+  const messages = [
+    "Are you sure? 🤨",
+    "Really sure? 😐",
+    "No going back now 😳",
+    "FINAL answer 😤"
+  ];
+
+ // play a different sound based on the stage
+  if (stage === 0) document.getElementById("sound1").play();
+  if (stage === 1) document.getElementById("sound2").play();
+  if (stage === 2) document.getElementById("sound3").play();
+
+  if (stage < messages.length) {
+    document.getElementById("text").innerText = messages[stage];
+    stage++;
+  } else {
+    celebrate();
+  }
+}
+
+function celebrate() {
+  const final = document.getElementById("finalSound");
+  final.play();
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <h1>YAYYYYY 😭❤️</h1>
+      <p>You just made my day.</p>
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWF1MDBiYzB1bzFibGc2MDkwcXlsMDR5dzNjczg4aGltamxuYWhpeiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gGjl7klzwtIdO/giphy.gif">
+    `;
+  }, 300);
+}
+
+</script>
+
+<audio id="sound1" src="sound1.mp3" type="audio/mpeg"></audio>
+<audio id="sound2" src="sound2.mp3" type="audio/mpeg"></audio>
+<audio id="sound3" src="sound3.mp3" type="audio/mpeg"></audio>
+<audio id="finalSound" src="final.mp3"></audio>
+
+</body>
+</html>
